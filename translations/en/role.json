@@ -1,0 +1,26 @@
+{
+ "create_success": "Le rôle a été créé avec succès.",
+ "update_success": "Le rôle a été mis à jour avec succès.",
+ "validation": {
+  "name": {
+   "required": "Le nom du rôle est requis.",
+   "max_length": "Le nom du rôle ne peut pas dépasser 50 caractères.",
+   "exists": "Un rôle avec ce nom existe déjà."
+  },
+  "description": {
+   "max_length": "La description du rôle ne peut pas dépasser 255 caractères."
+  },
+  "permissions": {
+   "required": "Les permissions sont obligatoires.",
+   "invalid_singular": "Un ID de permission est invalide.",
+   "invalid_plural": "{{count}} IDs de permissions sont invalides."
+  },
+  "param_id": {
+   "invalid": "L'ID du rôle est invalide."
+  },
+  "delete_ids": {
+   "required": "Les ID des rôles à supprimer sont requis.",
+   "invalid": "Le format des ID des rôles à supprimer est invalide."
+  }
+ }
+}

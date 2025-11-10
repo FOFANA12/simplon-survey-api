@@ -1,0 +1,8 @@
+{
+ "welcome_new_registration": {
+  "sujet": "Bienvenue sur {{name}}"
+ },
+ "reset_password": {
+  "sujet": "Réinitialisation du mot de passe"
+ }
+}

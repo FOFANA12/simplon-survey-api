@@ -1,0 +1,55 @@
+{
+    "create_success": "L'entreprise a été créée avec succès.",
+    "update_success": "L'entreprise a été mise à jour avec succès.",
+    "validation": {
+     "name": {
+      "required": "Le nom de l'entreprise est requis.",
+      "max_length": "Le nom de l'entreprise ne doit pas dépasser 100 caractères.",
+      "exists": "Le nom de l'entreprise est déjà utilisé."
+     },
+     "email": {
+      "invalid": "L'adresse e-mail n'est pas valide.",
+      "max_length": "L'adresse e-mail ne doit pas dépasser 100 caractères.",
+      "exists": "L'adresse e-mail est déjà utilisée."
+     },
+     "phone": {
+      "required": "Le numéro de téléphone est requis.",
+      "max_length": "Le numéro de téléphone ne doit pas dépasser 20 caractères.",
+      "exists": "Le numéro de téléphone est déjà utilisé."
+     },
+     "address": {
+      "required": "L'adresse est requise.",
+      "max_length": "L'adresse ne doit pas dépasser 255 caractères."
+     },
+     "city": {
+      "required": "La ville est requise.",
+      "max_length": "La ville ne doit pas dépasser 100 caractères."
+     },
+     "zip_code": {
+      "max_length": "Le code postal ne doit pas dépasser 20 caractères."
+     },
+     "country": {
+      "required": "Le pays est requis.",
+      "max_length": "Le pays ne doit pas dépasser 100 caractères."
+     },
+     "website": {
+      "max_length": "Le site web ne doit pas dépasser 255 caractères."
+     },
+     "activity": {
+      "required": "L'activité est requise.",
+      "max_length": "L'activité ne doit pas dépasser 100 caractères."
+     },
+     "number_of_employees": {
+      "required": "Le nombre d'employés est requis.",
+      "invalid": "Le nombre d'employés doit être un entier valide."
+     },
+     "param_id": {
+      "invalid": "L'ID de l'entreprise est invalide."
+     },
+     "delete_ids": {
+      "required": "Les ID des entreprises à supprimer sont requis.",
+      "invalid": "Le format des ID des entreprises à supprimer est invalide."
+     }
+    }
+   }
+   

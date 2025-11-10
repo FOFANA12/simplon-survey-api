@@ -1,0 +1,234 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique @db.VarChar(40)
+  userId    Int      @map("user_id")
+  expireAt  DateTime @default(now()) @map("expire_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+  createdBy String?  @map("created_by") @db.VarChar(36)
+
+  @@index([token])
+  @@map("refresh_tokens")
+}
+
+enum UserType {
+  SYSTEM_USER
+  COMPANY_MANAGER
+  COMPANY_RESPONDER
+}
+
+model User {
+  id                   Int          @id @default(autoincrement())
+  uuid                 String       @unique @default(uuid()) @db.Char(36)
+  firstName            String       @map("first_name") @db.VarChar(100)
+  lastName             String       @map("last_name") @db.VarChar(100)
+  phone                String?      @unique @db.VarChar(20)
+  email                String       @unique @db.VarChar(100)
+  lang                 String       @default("fr") @db.Char(2)
+  status               Boolean      @default(true)
+  password             String?      @db.VarChar(255)
+  photo                String?      @db.VarChar(255)
+  resetToken           String?      @map("reset_token") @db.VarChar(100)
+  resetTokenExpiry     DateTime?    @map("reset_token_expiry")
+  userType             String       @map("user_type") @db.VarChar(50)
+  isCompanyMainContact Boolean      @default(false) @map("is_company_main_contact")
+  companyUuid          String?      @map("company_uuid") @db.Char(36)
+  company              Company?     @relation(fields: [companyUuid], references: [uuid], onDelete: Restrict)
+  createdAt            DateTime     @default(now()) @map("created_at")
+  updatedAt            DateTime     @default(now()) @map("updated_at")
+  createdBy            String?      @map("created_by") @db.VarChar(36)
+  updatedBy            String?      @map("updated_by") @db.VarChar(36)
+  roleUuid             String?      @map("role_uuid") @db.Char(36)
+  role                 Role?        @relation(fields: [roleUuid], references: [uuid], onDelete: Restrict)
+  responses            Response[]
+  Survey               Survey[]
+  Respondent           Respondent[]
+
+  @@map("users")
+}
+
+model Company {
+  id                Int      @id @default(autoincrement())
+  uuid              String   @unique @default(uuid()) @db.Char(36)
+  name              String   @unique @db.VarChar(100)
+  email             String?  @unique @db.VarChar(100)
+  phone             String   @unique @db.VarChar(20)
+  address           String   @db.VarChar(255)
+  city              String   @db.VarChar(100)
+  zipCode           String?  @map("zip_code") @db.VarChar(20)
+  country           String   @db.VarChar(100)
+  website           String?  @db.VarChar(255)
+  activity          String   @db.VarChar(100)
+  numberOfEmployees Int      @map("number_of_employees")
+  status            Boolean  @default(true)
+  createdBy         String?  @map("created_by") @db.Char(36)
+  updatedBy         String?  @map("updated_by") @db.Char(36)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+  users             User[]
+  Survey            Survey[]
+
+  @@index([uuid])
+  @@map("companies")
+}
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  uuid            String           @unique @default(uuid()) @db.Char(36)
+  name            String           @unique @db.VarChar(50)
+  description     String?          @db.VarChar(255)
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @default(now()) @map("updated_at")
+  createdBy       String?          @map("created_by") @db.VarChar(36)
+  updatedBy       String?          @map("updated_by") @db.VarChar(36)
+  rolePermissions RolePermission[]
+  users           User[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          Int              @id @default(autoincrement())
+  uuid        String           @unique @default(uuid()) @db.Char(36)
+  name        String           @unique @db.VarChar(50)
+  category    String           @db.VarChar(50)
+  description String           @db.VarChar(100)
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+enum SurveyStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+model Survey {
+  id          Int          @id @default(autoincrement())
+  uuid        String       @unique @default(uuid()) @db.Char(36)
+  title       String       @db.VarChar(200)
+  description String?      @db.Text
+  status      SurveyStatus @default(DRAFT)
+  companyUuid String?      @map("company_uuid") @db.Char(36)
+  company     Company?     @relation(fields: [companyUuid], references: [uuid], onDelete: Cascade)
+  createdBy   String       @map("created_by") @db.Char(36)
+  author      User         @relation(fields: [createdBy], references: [uuid], onDelete: Restrict)
+
+  updatedBy  String?      @map("updated_by") @db.Char(36)
+  createdAt  DateTime     @default(now()) @map("created_at")
+  updatedAt  DateTime     @updatedAt @map("updated_at")
+  responses  Response[]
+  sections   Section[]
+  Respondent Respondent[]
+
+  @@map("surveys")
+}
+
+model Section {
+  id         Int    @id @default(autoincrement())
+  uuid       String @unique @default(uuid()) @db.Char(36)
+  title      String @db.VarChar(200)
+  surveyUuid String @map("survey_uuid") @db.Char(36)
+  survey     Survey @relation(fields: [surveyUuid], references: [uuid], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  questions Question[]
+
+  @@map("sections")
+}
+
+enum QuestionType {
+  shortAnswer
+  longAnswer
+  singleChoice
+  multipleChoice
+  ranking
+  trueFalse
+  rating
+  slider
+}
+
+model Question {
+  id          Int          @id @default(autoincrement())
+  uuid        String       @unique @default(uuid()) @db.Char(36)
+  sectionUuid String       @map("section_uuid") @db.Char(36)
+  section     Section?     @relation(fields: [sectionUuid], references: [uuid], onDelete: Cascade)
+  title       String       @db.Text
+  type        QuestionType
+  isRequired  Boolean      @default(false) @map("is_required")
+  maxRating   Int?         @map("max_rating")
+  trueLabel   String?      @map("true_label")
+  falseLabel  String?      @map("false_label")
+  sliderMin   Int?         @map("slider_min")
+  sliderMax   Int?         @map("slider_max")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  options     Option[]
+  responses    Response[]
+
+  @@map("questions")
+}
+
+model Option {
+  id           Int      @id @default(autoincrement())
+  uuid         String   @unique @default(uuid()) @db.Char(36)
+  value        String   @db.VarChar(100)
+  questionUuid String   @map("question_uuid") @db.Char(36)
+  question     Question @relation(fields: [questionUuid], references: [uuid], onDelete: Cascade)
+  position     Int
+  @@map("options")
+}
+
+model Respondent {
+  id          Int        @id @default(autoincrement())
+  uuid        String     @unique @default(uuid()) @db.Char(36)
+  surveyUuid  String     @map("survey_uuid") @db.Char(36)
+  survey      Survey     @relation(fields: [surveyUuid], references: [uuid], onDelete: Cascade)
+  userUuid    String     @map("user_uuid") @db.Char(36)
+  user        User       @relation(fields: [userUuid], references: [uuid], onDelete: Restrict)
+  invitedAt   DateTime   @default(now()) @map("invited_at")
+  startedAt   DateTime?  @map("started_at")
+  completedAt DateTime?  @map("completed_at")
+  Response    Response[]
+}
+
+model Response {
+  id             Int      @id @default(autoincrement())
+  uuid           String   @unique @default(uuid()) @db.Char(36)
+  respondentUuid String   @map("respondent_uuid") @db.Char(36)
+  questionUuid   String   @map("question_uuid") @db.Char(36)
+  answer         String   @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  respondent Respondent @relation(fields: [respondentUuid], references: [uuid], onDelete: Cascade)
+  question   Question   @relation(fields: [questionUuid], references: [uuid], onDelete: Cascade)
+  User       User?      @relation(fields: [userId], references: [id])
+  userId     Int?
+  Survey     Survey?    @relation(fields: [surveyId], references: [id])
+  surveyId   Int?
+
+  @@map("response_details")
+}

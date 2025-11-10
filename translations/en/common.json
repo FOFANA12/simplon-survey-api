@@ -1,0 +1,17 @@
+{
+ "delete_success": "La suppression s'est terminée avec succès.",
+ "delete_error": "Une erreur est survenue lors de la suppression de l'élément.",
+ "not_found_resource": "Ressource non trouvée.",
+ "not_found_delete_resource_one": "La ressource que vous essayez de supprimer est introuvable.",
+ "not_found_delete_resource_many": "Les ressources que vous essayez de supprimer sont introuvable.",
+ "not_found_resource_in_db": "Désolé, {{ressource}} est introuvable.",
+ "photo": {
+  "invalid_format": "Le format de la photo est invalide. Formats autorisés: {{format}}.",
+  "max_size": "La taille de la photo ne doit pas dépasser 2 Mo."
+ },
+ "jwt": {
+  "not_found_access_token": "Désolé, le token d'accès est introuvable.",
+  "not_found_refresh_token": "Désolé, le refresh token est introuvable.",
+  "invalid_access_token": "Désolé, le token d'accès est invalide."
+ }
+}

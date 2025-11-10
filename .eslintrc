@@ -1,0 +1,40 @@
+{
+ "root": true,
+ "plugins": ["@typescript-eslint", "prettier"],
+ "parser": "@typescript-eslint/parser",
+ "extends": [
+  "eslint:recommended",
+  "plugin:@typescript-eslint/eslint-recommended",
+  "plugin:@typescript-eslint/recommended",
+  "prettier"
+ ],
+ "rules": {
+  "@typescript-eslint/no-inferrable-types": [0],
+  "valid-jsdoc": "off",
+  "semi": [2, "always"],
+  "keyword-spacing": ["error", { "after": true }],
+  "comma-spacing": ["error", { "before": false, "after": true }],
+  "space-infix-ops": ["error", { "int32Hint": false }],
+  "eqeqeq": [2, "smart"],
+  "space-before-blocks": "error",
+  "space-before-function-paren": [
+   "error",
+   {
+    "anonymous": "always",
+    "named": "never",
+    "asyncArrow": "always"
+   }
+  ],
+  "no-extra-boolean-cast": "off",
+  "no-debugger": "off",
+  "@typescript-eslint/no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }]
+ },
+ "parserOptions": {
+  "ecmaVersion": 2018,
+  "sourceType": "module"
+ },
+ "env": {
+  "node": true,
+  "browser": true
+ }
+}
